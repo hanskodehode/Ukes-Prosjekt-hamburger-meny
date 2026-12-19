@@ -24,8 +24,7 @@ a {
 
 /* Header and navigation */
 header,
-.brand,
-.pill {
+.brand {
     display: flex;
     align-items: center;
 }
@@ -157,6 +156,7 @@ nav a:focus-visible,
 /* Rounded links for View menu and Visit us. */
 .pill {
     display: inline-flex;
+    align-items: center;
     background: var(--red);
     color: white;
     padding: 16px 28px;
@@ -214,10 +214,8 @@ h1 {
 
 h1 svg {
     display: block;
-    font: 128px Impact, 'Arial Black', sans-serif;
+    font: 900 128px Impact, 'Arial Black', sans-serif;
     fill: currentColor;
-    stroke-width: 3px;
-    stroke: inherit;
 }
 
 p {
@@ -262,7 +260,7 @@ footer {
 
 h2,
 h3 {
-    font: clamp(46px, 6vw, 100px)/1 Impact, 'Arial Black', sans-serif;
+    font: 900 clamp(46px, 6vw, 100px)/1 Impact, 'Arial Black', sans-serif;
     text-transform: uppercase;
     margin: 0;
 }
@@ -351,14 +349,5 @@ footer h2 {
 
     #visit {
         margin-top: 24px;
-    }
-}
-
-/* Use heavier headings in browsers supporting font variation settings. */
-@supports (font-variation-settings: normal) {
-    h1 svg,
-    h2,
-    h3 {
-        font-weight: 900;
     }
 }

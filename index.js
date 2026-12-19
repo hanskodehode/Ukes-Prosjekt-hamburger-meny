@@ -3,41 +3,39 @@ const nav = document.querySelector('#links');
 const overlay = document.querySelector('.overlay');
 const background = document.querySelectorAll('.brand, .visit, main, footer');
 
-// Keep the animation, scroll lock and accessible button label in sync.
+let menuOpen = false;
+
 function setMenu(open) {
+    menuOpen = open;
     document.body.classList.toggle('menu-open', open);
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 
-    // Keep keyboard focus out of the hidden menu or the covered page.
     nav.inert = !open;
     for (const element of background) {
         element.inert = open;
     }
 }
 
-setMenu(false);
-
-button.addEventListener('click', function () {
-    setMenu(!document.body.classList.contains('menu-open'));
-});
-
 function closeMenu() {
     setMenu(false);
     button.focus();
 }
 
+button.addEventListener('click', function () {
+    setMenu(!menuOpen);
+});
+
 overlay.addEventListener('click', closeMenu);
 
 document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && document.body.classList.contains('menu-open')) {
+    if (event.key === 'Escape' && menuOpen) {
         closeMenu();
     }
 });
 
-// Let the browser follow each link to its section.
-for (const link of nav.querySelectorAll('a')) {
-    link.addEventListener('click', function () {
+nav.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
         setMenu(false);
-    });
-}
+    }
+});
