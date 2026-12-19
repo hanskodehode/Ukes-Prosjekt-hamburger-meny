@@ -1,28 +1,43 @@
-﻿const button = document.querySelector('button');
-const nav = document.querySelector('nav');
+const button = document.querySelector('#menu-button');
+const nav = document.querySelector('#links');
+const overlay = document.querySelector('.overlay');
+const background = document.querySelectorAll('.brand, .visit, main, footer');
 
-function toggleMenu(open) {
-  nav.classList.toggle('open', open);
-  button.setAttribute('aria-expanded', String(open));
-  button.textContent = open ? '×' : '☰';
+// Keep the animation, scroll lock and accessible button label in sync.
+function setMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+
+    // Keep keyboard focus out of the hidden menu or the covered page.
+    nav.inert = !open;
+    for (const element of background) {
+        element.inert = open;
+    }
 }
 
-button.onclick = () => toggleMenu(!nav.classList.contains('open'));
-document.addEventListener('click', event => {
-  if (!button.contains(event.target)) toggleMenu(false);
+setMenu(false);
+
+button.addEventListener('click', function () {
+    setMenu(!document.body.classList.contains('menu-open'));
 });
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    toggleMenu(false);
+
+function closeMenu() {
+    setMenu(false);
     button.focus();
-  }
+}
+
+overlay.addEventListener('click', closeMenu);
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && document.body.classList.contains('menu-open')) {
+        closeMenu();
+    }
 });
 
-function highlightLink() {
-  for (const link of nav.children) {
-    if (link.hash === (location.hash || '#home')) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
+// Let the browser follow each link to its section.
+for (const link of nav.querySelectorAll('a')) {
+    link.addEventListener('click', function () {
+        setMenu(false);
+    });
 }
-window.addEventListener('hashchange', highlightLink);
-highlightLink();
