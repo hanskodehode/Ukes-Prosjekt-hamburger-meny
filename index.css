@@ -10,6 +10,7 @@
     --cream: #fff5df;
 }
 
+/* Set the default background, text color and font for the page. */
 body {
     margin: 0;
     background: var(--cream);
@@ -47,6 +48,7 @@ header {
     -webkit-text-stroke: 1px;
 }
 
+/* currentColor makes the logo use the same red as the brand name. */
 .brand svg {
     width: 1.15em;
     fill: currentColor;
@@ -68,6 +70,7 @@ header {
     cursor: pointer;
 }
 
+/* Each empty span becomes a horizontal bar. Animate movement and fading. */
 #menu-button span {
     width: 24px;
     height: 3px;
@@ -76,6 +79,8 @@ header {
     transition: transform 250ms, opacity 200ms;
 }
 
+/* Move the outer bars by 8px (3px bar + 5px gap) to meet in the middle. */
+/* Rotate them in opposite directions and fade the middle bar to form an X. */
 .menu-open #menu-button span:first-child {
     transform: translateY(8px) rotate(45deg);
 }
@@ -97,12 +102,14 @@ nav {
     transition: transform 300ms ease, opacity 300ms, visibility 0s 300ms;
 }
 
+/* The overlay covers the viewport and starts transparent. */
 .overlay {
     background: rgb(53 24 17 / 55%);
     opacity: 0;
 }
 
 nav {
+    /* Keep the panel against the right edge and slide it offscreen when closed. */
     left: auto;
     width: min(88vw, 460px);
     padding: 96px clamp(24px, 5vw, 48px) 32px;
@@ -112,6 +119,7 @@ nav {
     transform: translateX(100%);
 }
 
+/* Remove default list bullets and spacing. */
 nav ul {
     list-style: none;
     padding: 0;
@@ -119,6 +127,7 @@ nav ul {
     border-bottom: 2px solid;
 }
 
+/* Make the entire row clickable. clamp limits the font size on small and large screens. */
 nav a {
     display: block;
     border-top: 2px solid var(--ink);
@@ -133,10 +142,12 @@ nav a:focus-visible,
     color: var(--red);
 }
 
+/* JavaScript adds this class to the body to stop background scrolling. */
 .menu-open {
     overflow: hidden;
 }
 
+/* Show both layers immediately so the slide and fade are visible. */
 .menu-open .overlay,
 .menu-open nav {
     visibility: visible;
@@ -145,6 +156,7 @@ nav a:focus-visible,
     transition-delay: 0s;
 }
 
+/* Respect the device setting for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
     nav,
     .overlay,
@@ -169,6 +181,7 @@ nav a:focus-visible,
     font: 24px/1 Arial;
 }
 
+/* The automatic margin pushes this link and the hamburger button to the right. */
 .visit {
     margin-left: auto;
     padding: 12px 23px;
@@ -192,6 +205,7 @@ nav a:focus-visible,
     border-bottom: 2px solid;
 }
 
+/* Stack the headline, description and link vertically. */
 .intro {
     padding: 5vw 5%;
     padding-left: 12%;
@@ -212,6 +226,7 @@ h1 {
     margin: 1.6vw 0 0;
 }
 
+/* Scale the lettering with the heading and use the page text color. */
 h1 svg {
     display: block;
     font: 900 128px Impact, 'Arial Black', sans-serif;
@@ -234,6 +249,7 @@ p {
     min-height: 46vw;
 }
 
+/* Fill the photo panel without stretching the burger. */
 img {
     position: absolute;
     width: 100%;
@@ -310,6 +326,7 @@ footer h2 {
         height: 72px;
     }
 
+    /* The same destination remains available in the navigation. */
     .visit {
         display: none;
     }
@@ -336,6 +353,7 @@ footer h2 {
         border-top: 2px solid;
     }
 
+    /* Move the badge to the top of the photo when the columns stack. */
     .badge {
         left: auto;
         right: 6%;

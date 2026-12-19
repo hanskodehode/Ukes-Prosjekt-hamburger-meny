@@ -2,14 +2,17 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
+        <!-- Use the device width so the mobile layout fits the screen. -->
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Bun Club | Smash Burgers in Oslo</title>
         <link rel="stylesheet" href="index.css">
+        <!-- Defer runs the script after the browser has read the HTML. -->
         <script src="index.js" defer></script>
     </head>
     <body id="home">
         <!-- Header and navigation -->
         <header>
+            <!-- The logo links back to the top. Its SVG is decorative because the name is visible. -->
             <a class="brand" href="#home">
                 <svg viewBox="0 0 50 44" aria-hidden="true">
                     <path d="M3 18C3 -3 47 -3 47 18Z M3 32H47Q47 42 37 42H13Q3 42 3 32Z"/>
@@ -21,6 +24,7 @@
             <a class="pill visit" href="#visit">Visit us <span>↗</span></a>
 
             <!-- A native button supports Enter and Space. -->
+            <!-- Each span draws one bar. The aria-controls attribute points to the navigation ID. -->
             <button id="menu-button" type="button" aria-controls="links"
                     aria-expanded="false" aria-label="Open navigation">
                 <span></span>
@@ -28,8 +32,11 @@
                 <span></span>
             </button>
 
+            <!-- This layer darkens the page and catches clicks outside the menu. -->
             <div class="overlay" aria-hidden="true"></div>
+            <!-- Start with the links disabled. JavaScript removes inert when the menu opens. -->
             <nav inert id="links" aria-label="Main navigation">
+                <!-- Each # link matches the ID of a section on this page. -->
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#menu">Menu</a></li>
@@ -46,6 +53,7 @@
                 <div class="intro">
                     <div class="label">★ &nbsp; OSLO, NORWAY &nbsp; ★</div>
 
+                    <!-- The SVG scales both lines together. Its label provides the full headline. -->
                     <h1>
                         <svg viewBox="0 0 500 228" role="img" aria-label="Smashed to order.">
                             <text x="0" y="104" textLength="498" lengthAdjust="spacingAndGlyphs">SMASHED</text>
@@ -58,6 +66,7 @@
                     <a class="pill" href="#menu">View menu <span>↓</span></a>
                 </div>
 
+                <!-- The photo and badge share a container so they move together. -->
                 <div class="photo">
                     <img src="burger.png" alt="Double smash burger with melted cheddar, pickles and house sauce">
 
@@ -76,6 +85,7 @@
             </section>
 
             <!-- Menu items and prices -->
+            <!-- Each item pairs a name and price in a heading with a description below. -->
             <section id="menu">
                 <h2>Our menu</h2>
                 <div class="columns">
@@ -109,6 +119,7 @@
         </main>
 
         <!-- Our story, address and opening hours -->
+        <!-- The last two navigation links point to separate parts of the footer. -->
         <footer class="columns">
             <div id="about">
                 <h2>Our story</h2>
